@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <AssemblyName>BeeGame</AssemblyName>
+    <RootNamespace>BeeGame</RootNamespace>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Sprites and sounds are loaded straight from PNG/WAV at runtime, so no content pipeline is needed. -->
+    <None Include="Content\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Icon.ico" LogicalName="Icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.2.1105" />
+  </ItemGroup>
+
+</Project>
